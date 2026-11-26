@@ -1,0 +1,31 @@
+metadata:
+  name: pp-116-bonus
+  namespace: nuclio
+  annotations:
+    name: PointPillars 116 bonus
+    type: detector
+    framework: pytorch
+    spec: |
+      [{"id": 1, "name": "Car", "type": "cuboid"},
+       {"id": 2, "name": "Truck", "type": "cuboid"},
+       {"id": 3, "name": "Bus", "type": "cuboid"},
+       {"id": 4, "name": "Cyclist", "type": "cuboid"},
+       {"id": 5, "name": "Pedestrian", "type": "cuboid"}]
+    supported_shape_types: cuboid
+spec:
+  runtime: python:3.10
+  handler: main:handler
+  description: PointPillars CPU detector for Day 14 CVAT 3D bonus
+  eventTimeout: 120s
+  build:
+    baseImage: python:3.10-slim
+    directives:
+      preCopy:
+        - kind: RUN
+          value: pip install --no-cache-dir numpy torch --extra-index-url https://download.pytorch.org/whl/cpu
+  triggers:
+    myHttpTrigger:
+      kind: http
+      numWorkers: 1
+      attributes:
+        maxRequestBodySize: 33554432
