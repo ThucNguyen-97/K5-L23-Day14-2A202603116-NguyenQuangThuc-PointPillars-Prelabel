@@ -12,18 +12,18 @@ Tôi dự đoán tăng `score_thr` sẽ giảm công sửa nhiều nhất vì c�
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
 | Gốc | 36 | 1 | 0 | 11.8 |
-| `best_config.json` | | | | |
+| `best_config.json` | 9 | 4 | 0 | 6.7 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out: ...
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+- Tham số đã đổi trong `best_config.json`: `score_thr=0.5`; `min_points=0`.
+- Kết quả leave-one-out: `s01f17` chọn `score_thr=0.3, min_points=10` → 4.3; `s03f07` chọn `score_thr=0.5, min_points=0` → 3.9; `s04f45` chọn `score_thr=0.3, min_points=10` → 1.5.
+- Cấu hình không hoàn toàn ổn định trên từng frame vì leave-one-out chọn hai cấu hình khác nhau. Cấu hình toàn tập vẫn là `score_thr=0.5, min_points=0`, với chi phí thấp nhất 6.7.
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_116/compare/<frame>.jpg)
+![so sánh](../../d14_116/compare/s01f17.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm 43% công sửa trên tập A, từ 11.8 xuống 6.7.
+- Hướng dự đoán tăng `score_thr` phù hợp với kết quả sweep. Đó là dự đoán đúng.
 
 ## 4. Tập B
 
@@ -31,11 +31,12 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_116/frames_B.txt --config d14
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 51 | 26 | 6 | 44.3 |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Car là loại box tốn thời gian sửa nhiều nhất, do pre-label là 147 nhãn sau review chỉ còn 120 nhãn, tức chênh lệch dư 27.
 
 ## 5. Giới hạn
 
-- ...
-- ...
+- Chỉ có 3 frame được dùng để tune nên cấu hình có thể bị overfit.
+- PointPillars được huấn luyện trên KITTI, không phải dữ liệu VF; model có thể bỏ sót vật thể và không có class Truck/Bus trong đầu ra gốc.
+- Chi phí `0.3·xóa + 1.0·thêm + 0.5·sửa` là công thức quy ước, không phải thời gian sửa thực tế.
