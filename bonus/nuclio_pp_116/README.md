@@ -21,7 +21,9 @@ provided in this directory. The dashboard should remain bound to localhost.
 ## Validation result
 
 The function was deployed as `pp-116-bonus` and reached `ready` state. CVAT
-task 58 was auto-annotated at threshold `0.5`; all 36 cuboids matched the
-offline `best_config.json` output by label and centre within `0.5 m`.
+task 58 was auto-annotated at threshold `0.5`; immediately after Lambda, all
+36 cuboids matched the offline `best_config.json` output by label and centre
+within `0.5 m`. The task was then manually reviewed; the current state has 32
+cuboids, of which 26/36 remain within that comparison criterion.
 Detailed evidence is in [evidence.md](evidence.md). Open task 58 in CVAT for
 the required visual review and screen recording.

@@ -40,3 +40,22 @@ Số đo từ `scripts/pp_prelabel.py --frames d14_116/frames_B.txt --config d14
 - Chỉ có 3 frame được dùng để tune nên cấu hình có thể bị overfit.
 - PointPillars được huấn luyện trên KITTI, không phải dữ liệu VF; model có thể bỏ sót vật thể và không có class Truck/Bus trong đầu ra gốc.
 - Chi phí `0.3·xóa + 1.0·thêm + 0.5·sửa` là công thức quy ước, không phải thời gian sửa thực tế.
+
+## 6. Bonus: PointPillars chạy bên trong CVAT bằng Nuclio
+
+- Function: `pp-116-bonus`, trạng thái `ready`.
+- CVAT validation task: `D14-116BONUS-A`, task ID `58`, job ID `52`.
+- Request Lambda hoàn tất với threshold `0.5`.
+- Ngay sau khi Lambda chạy, CVAT tạo 36 cuboid và khớp `36/36` với output
+  offline `best_config.json` theo cùng label và tâm trong `0.5 m`.
+- Sau khi review thủ công, task còn 32 cuboid; so khớp hiện tại là `26/36`
+  trong `0.5 m`. Đây là trạng thái sau chỉnh sửa, không phải lỗi triển khai.
+
+| Frame | Offline | CVAT sau review | Khớp trong 0.5 m |
+|---|---:|---:|---:|
+| `s01f17` | 14 | 10 | 5 |
+| `s03f07` | 14 | 14 | 14 |
+| `s04f45` | 8 | 8 | 7 |
+| **Tổng** | **36** | **32** | **26** |
+
+Chi tiết triển khai và bảng so khớp: [`bonus/nuclio_pp_116/`](../../bonus/nuclio_pp_116/README.md).
